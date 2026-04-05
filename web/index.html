@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotional Desk MVP - Mobile Web</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <header class="phone-status">
+        <span>9:41</span>
+        <span>Emotional Desk</span>
+        <span>🔋</span>
+      </header>
+
+      <section id="landing" class="screen active"></section>
+      <section id="chat" class="screen"></section>
+      <section id="desk" class="screen"></section>
+      <section id="memory" class="screen"></section>
+      <section id="settings" class="screen"></section>
+    </main>
+
+    <div id="overlay" class="overlay hidden"></div>
+
+    <template id="tpl-landing">
+      <div class="content">
+        <h1>Emotional Desk</h1>
+        <p class="tagline">Not just chats. Keep what matters.</p>
+
+        <div class="hero-card">
+          <p>📝 一句被留下的话</p>
+          <p>📷 一张关系照片</p>
+          <p>💬 一个仍在发光的片段</p>
+        </div>
+
+        <div class="value-list">
+          <p>✓ Chat with your companion</p>
+          <p>✓ Keep meaningful moments</p>
+          <p>✓ Organize your emotional space</p>
+        </div>
+
+        <button data-route="chat" class="btn primary">Start chatting</button>
+        <button data-route="desk" class="btn">Explore sample desk</button>
+      </div>
+    </template>
+
+    <template id="tpl-chat">
+      <div class="topbar">
+        <div>
+          <strong>Companion</strong>
+          <p class="muted">online · listening</p>
+        </div>
+        <div class="top-actions">
+          <button data-route="desk">Desk</button>
+          <button data-route="memory">Memory</button>
+          <button data-route="settings">Settings</button>
+        </div>
+      </div>
+
+      <div id="message-list" class="message-list"></div>
+
+      <div class="chips" id="emotion-chips"></div>
+
+      <div class="composer">
+        <input id="chat-input" placeholder="Say what’s on your mind…" />
+        <button id="send-btn" class="primary">发送</button>
+      </div>
+    </template>
+
+    <template id="tpl-desk">
+      <div class="topbar">
+        <strong>Emotional Desk</strong>
+        <button data-route="chat">Back Chat</button>
+      </div>
+
+      <div class="segmented" id="desk-filter"></div>
+      <div id="desk-canvas" class="desk-grid"></div>
+      <div id="desk-action-bar" class="action-bar hidden"></div>
+    </template>
+
+    <template id="tpl-memory">
+      <div class="topbar">
+        <strong>Memory / Archive</strong>
+        <button data-route="chat">Back Chat</button>
+      </div>
+
+      <div class="segmented" id="memory-tabs"></div>
+      <div class="chips" id="memory-filters"></div>
+      <div id="memory-list" class="memory-list"></div>
+    </template>
+
+    <template id="tpl-settings">
+      <div class="topbar">
+        <strong>Settings / Relationship</strong>
+        <button data-route="chat">Back Chat</button>
+      </div>
+
+      <div class="form-block">
+        <label>Tone
+          <select id="tone-select"></select>
+        </label>
+        <label>Memory mode
+          <select id="memory-mode-select"></select>
+        </label>
+      </div>
+
+      <div class="form-block">
+        <label><input id="auto-suggest-toggle" type="checkbox" /> Suggest "keep" automatically</label>
+        <label><input id="emotion-tag-toggle" type="checkbox" /> Show emotion tags</label>
+      </div>
+
+      <div class="form-block">
+        <button id="clear-memories" class="danger">Delete all memories</button>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
